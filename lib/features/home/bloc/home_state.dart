@@ -34,7 +34,7 @@ class HomeState {
       categories: categories ?? this.categories,
       deals: deals ?? this.deals,
       products: products ?? this.products,
-      error: error,
+      error: error ?? this.error,
     );
   }
 }
