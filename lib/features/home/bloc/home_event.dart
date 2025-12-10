@@ -1,11 +1,9 @@
 abstract class HomeEvent {}
 
-class LoadHomeData extends HomeEvent {}
+class LoadBannersEvent extends HomeEvent {}
 
-class LoadBanners extends HomeEvent {}
+class LoadCategoriesEvent extends HomeEvent {}
 
-class LoadCategories extends HomeEvent {}
+class LoadProductsEvent extends HomeEvent {}
 
-class LoadDeals extends HomeEvent {}
-
-class LoadProducts extends HomeEvent {}
+class LoadAllDataEvent extends HomeEvent {}

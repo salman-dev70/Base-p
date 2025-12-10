@@ -1,22 +1,25 @@
 import 'package:base_project_with_bloc/network/data%20manager/data_manger.dart';
-import 'package:base_project_with_bloc/network/response/data_model.dart';
+import 'package:base_project_with_bloc/network/response/banner_response/banner.dart';
+import 'package:base_project_with_bloc/network/response/category_response/category.dart';
+import 'package:base_project_with_bloc/network/response/product_response/product.dart';
 
 class HomeRepository {
   final DataManger dataManager;
 
   HomeRepository(this.dataManager);
 
-  Future<DataModel> getHomeData() async {
-    final bannersRes = await dataManager.getBanners();
-    final categoriesRes = await dataManager.getCategory();
+  Future<List<Banner>> getBanners() async {
+    final res = await dataManager.getBanners();
+    return res.response.data?.banners ?? [];
+  }
 
-    final productsRes = await dataManager.getProducts();
+  Future<List<Category>> getCategories() async {
+    final res = await dataManager.getCategory();
+    return res.response.data?.categories ?? [];
+  }
 
-    return DataModel(
-      banners: bannersRes.response.data?.banners ?? [],
-      categories: categoriesRes.response.data?.categories ?? [],
-
-      products: productsRes.response.data?.products ?? [],
-    );
+  Future<List<Product>> getProducts() async {
+    final res = await dataManager.getProducts();
+    return res.response.data?.products ?? [];
   }
 }

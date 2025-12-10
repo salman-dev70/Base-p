@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (_) => HomeBloc(homeRepository)..add(LoadHomeData()),
+          create: (_) => HomeBloc(homeRepository)..add(LoadAllDataEvent()),
         ),
       ],
       child: MaterialApp(
